@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claim Form</title>
+<link rel="stylesheet" href="shared/styles.css">
+</head>
+<body>
+
+<header class="brand">
+  <div class="logo" id="insurerName">CLAIM FORMS</div>
+  <div class="formtitle" id="formTitle">FORM</div>
+</header>
+
+<main>
+  <p class="intro" id="introText">
+    Complete this form exactly as you would the paper version. When you submit, a completed PDF of the
+    original form is generated automatically with your answers filled into the correct blanks —
+    nothing on the form itself is altered.
+  </p>
+
+  <form id="claimForm">
+    <div id="formSections"></div>
+    <div class="card">
+      <div class="submit-row">
+        <button type="submit" class="btn-primary" id="submitBtn">Generate completed form (PDF)</button>
+        <span id="status"></span>
+      </div>
+    </div>
+  </form>
+</main>
+
+<footer id="pageFooter">Internal claim-form tool</footer>
+
+<script src="shared/vendor/pdf-lib.min.js"></script>
+<script src="shared/signature.js"></script>
+<script src="shared/form-renderer.js"></script>
+<script src="shared/fill-engine.js"></script>
+<script>
+  const slug = new URLSearchParams(location.search).get('form');
+  if (!slug) {
+    document.querySelector('main').innerHTML =
+      '<p>No form specified. Go back to the <a href="index.html">form list</a>.</p>';
+  } else {
+    const s = document.createElement('script');
+    s.src = `forms/${slug}/schema.js`;
+    s.onerror = () => {
+      document.getElementById('status').className = 'error';
+      document.getElementById('status').textContent = `Could not load forms/${slug}/schema.js`;
+    };
+    s.onload = () => OMForms.init(window.FORM_SCHEMA, slug);
+    document.head.appendChild(s);
+  }
+</script>
+</body>
+</html>

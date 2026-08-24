@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claim Forms</title>
+<link rel="stylesheet" href="shared/styles.css">
+</head>
+<body>
+
+<header class="brand">
+  <div class="logo">CLAIM FORMS</div>
+  <div class="formtitle">DIGITAL PORTAL</div>
+</header>
+
+<main>
+  <p class="intro">Choose a form to complete. Each one generates a completed PDF of the original insurer form.</p>
+  <div class="form-grid" id="formGrid"></div>
+</main>
+
+<footer>Internal claim-form tool</footer>
+
+<script src="forms/registry.js"></script>
+<script>
+  const grid = document.getElementById('formGrid');
+  window.FORM_REGISTRY.forEach((f) => {
+    const a = document.createElement('a');
+    a.className = 'form-card';
+    a.href = `form.html?form=${encodeURIComponent(f.slug)}`;
+    a.innerHTML = (f.insurer ? `<span class="insurer-tag">${f.insurer}</span>` : '') +
+      `<h3>${f.title}</h3>` +
+      (f.afTitle ? `<span class="af">${f.afTitle}</span>` : '') +
+      (f.description ? `<p>${f.description}</p>` : '');
+    grid.appendChild(a);
+  });
+</script>
+</body>
+</html>
