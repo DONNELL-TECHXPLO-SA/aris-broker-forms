@@ -98,6 +98,47 @@ paper line.
 
 Each option needs its own `x`/`y` — wherever its printed box/tick-mark sits.
 
+### Interactive source PDFs: `acroField`
+
+Most source PDFs are flat/scanned and have nothing to fill programmatically —
+that's why `checkbox`/`choice` mark an X at printed coordinates. A few source
+PDFs (e.g. Guardrisk's) are themselves interactive AcroForms with real
+widgets. Those widgets repaint their own "off"/default appearance on top of
+the page on every render, so an X or text drawn at their coordinates is
+invisibly hidden underneath — check this early with a quick filled-and-
+rerendered test if a source PDF looks like it might be a fillable form.
+
+If a field's real, corresponding PDF form-field name is known (inspect with
+PyMuPDF's `page.widgets()` — see each widget's `.field_name`), add `acroField`
+to select that PDF field's own value via pdf-lib's form API instead of
+drawing on the page, giving the form's native selected/checked/dropdown-text
+appearance:
+
+```js
+// checkbox — real AcroForm checkbox field:
+{ id: 'agreesToTerms', section: 'declaration', type: 'checkbox',
+  acroField: 'Check1', x: 300, y: 400 }   // x/y kept as a manual-drawing fallback
+
+// choice — real AcroForm radio group: each option needs its own acroValue
+// (the widget's "on" export name, from widget.button_states() in PyMuPDF)
+{ id: 'premisesOccupied', section: 'occurrence', type: 'choice',
+  acroField: 'Group109',
+  options: [
+    { value: 'yes', label: 'Yes', acroValue: 'Choice3', x: 501, y: 416 },
+    { value: 'no',  label: 'No',  acroValue: 'Choice4', x: 550, y: 416 },
+  ] }
+
+// text — real AcroForm dropdown/combobox field (value must be one of its options):
+{ id: 'otherInsuranceYesNo', section: 'other', type: 'text',
+  acroField: 'Dropdown53', x0: 352, x1: 578, rows: [175] }
+```
+
+`acroField` is optional and additive — a field without it behaves exactly as
+documented above. If the named field doesn't exist on the template, or the
+value isn't one of that field's real options, the engine silently falls back
+to the manual `x`/`y`/`rows` drawing, so keep those as a real fallback rather
+than leftover dead coordinates.
+
 ### `type: 'signature'`
 
 ```js

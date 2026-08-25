@@ -3,15 +3,11 @@
 // (595x842pt A4, 2 pages) using PyMuPDF word/grid extraction + zoomed visual verification.
 // See /SCHEMA.md at the project root for the field-type contract this follows.
 //
-// NOTE: several column headers on this form wrap to 2 lines and consume the entire row
-// height they sit in, leaving no printed blank to stamp an answer into (verified by test
-// rendering — a 1-line answer visibly collided with the header text). These are
-// intentionally left out of the schema rather than stamped on top of the header:
-//   - VEHICLE table, page 0: Gross Vehicle Mass/Bruto Voertuig Massa and Kilometres
-//     Completed/Kilometers Afgelé (Make/Tare/Registration/Value/Model-Year/Date-of-purchase
-//     in the same table are single-line headers and DO have room, so those are included).
-//   - ACCIDENT section, page 1: Speed — "Before accident/Voor ongeluk (kph/kpu)" and
-//     "Moment of impact/Oomblik van botsing (kph/kpu)" (both 2-line bilingual headers).
+// NOTE: a few cells (VEHICLE table's Gross Vehicle Mass / Kilometres Completed columns on
+// page 0, and ACCIDENT's Speed sub-columns on page 1) have 2-line bilingual headers that
+// look, at a glance, like they leave no room for an answer. They do: there's blank space
+// beside the shorter of the two header lines (e.g. to the right of "Massa", or between the
+// English label and the printed "kph"/"kpu" unit) — narrow fields are placed there.
 window.FORM_SCHEMA = {
   id: 'old-mutual-motor-accident-claim',
   insurer: 'Old Mutual',
@@ -50,6 +46,8 @@ window.FORM_SCHEMA = {
     // ========== Vehicle / Voertuig ==========
     { id: 'vehicleMake',         section: 'vehicle', label: 'Make', afLabel: 'Fabrikaat', type: 'text', x0: 118, x1: 187, rows: [212.0], startSize: 7 },
     { id: 'vehicleTare',         section: 'vehicle', label: 'Tare', afLabel: 'Tarra',      type: 'text', x0: 192, x1: 241, rows: [212.0], startSize: 7 },
+    { id: 'vehicleGrossMass',    section: 'vehicle', label: 'Gross Vehicle Mass', afLabel: 'Bruto Voertuig Massa', type: 'text', x0: 303, x1: 339, rows: [212.0], startSize: 6.5, floorSize: 5 },
+    { id: 'vehicleKmCompleted',  section: 'vehicle', label: 'Kilometres Completed', afLabel: 'Kilometers Afgelé', type: 'text', x0: 385, x1: 440, rows: [212.0], startSize: 6.5, floorSize: 5 },
     { id: 'vehicleRegistration', section: 'vehicle', label: 'Registration', afLabel: 'Registrasie', type: 'text', x0: 118, x1: 187, rows: [230.4], startSize: 7 },
     { id: 'vehicleValue',        section: 'vehicle', label: 'Value', afLabel: 'Waarde',     type: 'text', x0: 192, x1: 241, rows: [230.4], startSize: 7 },
     { id: 'vehicleModelYear',    section: 'vehicle', label: 'Model and Year', afLabel: 'Model en Jaar', type: 'text', x0: 246, x1: 340, rows: [230.4], startSize: 7 },
@@ -144,6 +142,8 @@ window.FORM_SCHEMA = {
     { id: 'accidentDate',  section: 'accident', label: 'Date', afLabel: 'Datum', type: 'text', page: 1, x0: 116, x1: 216, rows: [190.1] },
     { id: 'accidentTime',  section: 'accident', label: 'Time', afLabel: 'Tyd', type: 'text', page: 1, x0: 221, x1: 286, rows: [190.1] },
     { id: 'accidentPlace', section: 'accident', label: 'Place', afLabel: 'Plek', type: 'text', page: 1, x0: 291, x1: 471, rows: [190.1] },
+    { id: 'speedBeforeAccident', section: 'accident', label: 'Speed — Before accident (kph)', afLabel: 'Spoed — Voor ongeluk (kpu)', type: 'text', page: 1, x0: 162, x1: 256, rows: [205.4], startSize: 5.5, floorSize: 4.5 },
+    { id: 'speedMomentOfImpact', section: 'accident', label: 'Speed — Moment of impact (kph)', afLabel: 'Spoed — Oomblik van botsing (kpu)', type: 'text', page: 1, x0: 348, x1: 450, rows: [205.4], startSize: 5.5, floorSize: 4.5 },
     { id: 'weatherConditions', section: 'accident', label: 'a) Weather conditions', afLabel: 'a) Weersomstandighede', type: 'text', page: 1, x0: 130, x1: 286, rows: [221.1] },
     { id: 'visibility',       section: 'accident', label: 'b) Visibility', afLabel: 'b) Sigbaarheid', type: 'text', page: 1, x0: 305, x1: 471, rows: [221.1] },
     { id: 'roadSurface', section: 'accident', label: 'a) Road surface', afLabel: 'a) Padoppervlak', type: 'text', page: 1, x0: 130, x1: 286, rows: [236.4] },
@@ -167,9 +167,12 @@ window.FORM_SCHEMA = {
       label: "I have inspected the driver's licence and it is free of endorsements/endorsed as shown. Please attach copies of driver's licence and page 1 of driver's identity document.",
       afLabel: 'Ek het die bestuurder se rybewys nagegaan en dit is nie geëndosseer nie/is geëndosseer soos angedui. Heg asseblief afskrifte van die bestuurderslisensie en bladsy 1 van die identiteits dokument hierby aan.',
     },
-    { id: 'licenceInspectedSignature', section: 'licenceInspected', label: 'Signature', afLabel: 'Handtekening', type: 'signature', page: 1, x0: 83, x1: 267, bottom: 712, height: 16 },
+    // height kept to the "Handtekening ...." line itself (the "Signature" caption sits
+    // directly above it, ending at y=706.0) so the drawn signature doesn't cross through
+    // that caption -- confirmed by rendering a filled sample against the template's layout.
+    { id: 'licenceInspectedSignature', section: 'licenceInspected', label: 'Signature', afLabel: 'Handtekening', type: 'signature', page: 1, x0: 83, x1: 267, bottom: 712, height: 5.5 },
     { id: 'licenceInspectedCapacity',  section: 'licenceInspected', label: 'Capacity', afLabel: 'Hoedanigheid', type: 'text', page: 1, x0: 336, x1: 449, rows: [712.0], startSize: 7, floorSize: 5 },
-    { id: 'licenceInspectedDate',      section: 'licenceInspected', label: 'Date', afLabel: 'Datum', type: 'text', page: 1, x0: 85, x1: 195, rows: [718.0], startSize: 5.5, floorSize: 4.5 },
+    { id: 'licenceInspectedDate',      section: 'licenceInspected', label: 'Date', afLabel: 'Datum', type: 'text', page: 1, x0: 85, x1: 195, rows: [720.5], startSize: 4.5, floorSize: 4 },
 
     // ========== Declaration / Verklaring ==========
     {
@@ -177,11 +180,17 @@ window.FORM_SCHEMA = {
       label: 'We hereby declare the following particulars to be true in every respect.',
       afLabel: 'Ons verklaar hiermee dat die voorafgaande besonderhede in elke opsig waar is.',
     },
-    { id: 'driverSignature',     section: 'declaration', label: 'Signature of Driver', afLabel: 'Bestuurder se Handtekening', type: 'signature', page: 1, x0: 120, x1: 446, bottom: 737, height: 16 },
-    { id: 'driverSignatureDate', section: 'declaration', label: 'Date', afLabel: 'Datum', type: 'text', page: 1, x0: 440, x1: 540, rows: [743.4] },
-    { id: 'insuredSignature',     section: 'declaration', label: 'Signature of Insured', afLabel: 'Versekerde se Handtekening', type: 'signature', required: true, page: 1, x0: 120, x1: 280, bottom: 768, height: 16 },
+    // height kept to the "Bestuurder se Handtekening ...." line itself (the "Signature of
+    // Driver" caption sits directly above it, ending at y=731.2) so the drawn signature
+    // doesn't cross through that caption -- confirmed by rendering a filled sample.
+    { id: 'driverSignature',     section: 'declaration', label: 'Signature of Driver', afLabel: 'Bestuurder se Handtekening', type: 'signature', page: 1, x0: 120, x1: 446, bottom: 737, height: 5.5 },
+    { id: 'driverSignatureDate', section: 'declaration', label: 'Date', afLabel: 'Datum', type: 'text', page: 1, x0: 440, x1: 540, rows: [745.9], startSize: 4.5, floorSize: 4 },
+    // height kept to the "Versekerde se Handtekening ...." line itself (the "Signature of
+    // Insured" caption sits directly above it, ending at y=761.7) so the drawn signature
+    // doesn't cross through that caption -- confirmed by rendering a filled sample.
+    { id: 'insuredSignature',     section: 'declaration', label: 'Signature of Insured', afLabel: 'Versekerde se Handtekening', type: 'signature', required: true, page: 1, x0: 120, x1: 280, bottom: 768, height: 5.5 },
     { id: 'insuredCapacity',      section: 'declaration', label: 'Capacity', afLabel: 'Hoedanigheid', type: 'text', required: true, page: 1, x0: 340, x1: 448, rows: [768], startSize: 7, floorSize: 5 },
-    { id: 'insuredSignatureDate', section: 'declaration', label: 'Date', afLabel: 'Datum', type: 'text', required: true, page: 1, x0: 120, x1: 195, rows: [773.9], startSize: 5.5, floorSize: 4.5 },
+    { id: 'insuredSignatureDate', section: 'declaration', label: 'Date', afLabel: 'Datum', type: 'text', required: true, page: 1, x0: 120, x1: 195, rows: [776.4], startSize: 4.5, floorSize: 4 },
     {
       id: 'nb1Note', section: 'declaration', type: 'note', page: 1,
       label: 'N.B. 1: It is important that you notify the insurers immediately you become aware of any impending prosecution, inquest or demand.',

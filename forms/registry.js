@@ -12,10 +12,10 @@ window.FORM_REGISTRY = [
 
   // ---- Donnell ----
   { slug: 'old-mutual-motor-accident-claim', insurer: 'Old Mutual', title: 'Motor Accident Claim Form', afTitle: 'Motorongeluk-Eisvorm' },
-  // { slug: 'old-mutual-motor-theft-claim', insurer: 'Old Mutual', title: 'Motor Theft Claim Form' },
-  // { slug: 'old-mutual-property-loss-damage-claim', insurer: 'Old Mutual', title: 'Property Loss / Damage Claim Form' },
-  // { slug: 'old-mutual-public-liability-accident-report', insurer: 'Old Mutual', title: 'Public Liability Accident Report Form', afTitle: 'Openbare Aanspreeklikheid Ongevalverslagvorm' },
-  // { slug: 'guardrisk-property-claim', insurer: 'Guardrisk', title: 'Property Claim Form' },
+  { slug: 'old-mutual-motor-theft-claim', insurer: 'Old Mutual', title: 'Motor Theft Claim Form', afTitle: 'Motordiefstal Eisvorm' },
+  { slug: 'old-mutual-property-loss-damage-claim', insurer: 'Old Mutual', title: 'Property Loss / Damage Claim Form', afTitle: 'Eiendomsverlies / -Skade Eisvorm' },
+  { slug: 'old-mutual-public-liability-accident-report', insurer: 'Old Mutual', title: 'Public Liability Accident Report Form', afTitle: 'Openbare Aanspreeklikheid Ongeluk Verslagvorm' },
+  { slug: 'guardrisk-property-claim', insurer: 'Guardrisk', title: 'Property Damage Claim Form' },
 
   // ---- Sam ----
   // { slug: 'bryte-motor-claim', insurer: 'Bryte', title: 'Motor Claim Form' },

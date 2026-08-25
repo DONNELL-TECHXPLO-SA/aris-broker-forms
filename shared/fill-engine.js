@@ -52,6 +52,34 @@ const DEFAULT_START_SIZE = 8.5;
 const DEFAULT_FLOOR_SIZE = 5.5;
 const LINE_GAP = 3.5; // space above each row's bottom border, matches printed labels
 
+// Some source PDFs are themselves interactive AcroForms (real radio/checkbox/dropdown
+// widgets), not just printed lines. Those widgets repaint their own "off"/default
+// appearance on top of the page content on every render, so anything drawn at their
+// coordinates via drawText/drawImage is invisibly hidden underneath them. When a field
+// in schema.js names the real PDF field via `acroField` (see SCHEMA.md), this selects
+// that field's own value through pdf-lib's form API instead of drawing on the page —
+// giving the form's own native selected/checked appearance. Returns false (and changes
+// nothing) if there's no AcroForm, the named field doesn't exist, or the value isn't
+// one of that field's real options, so callers can fall back to manual drawing.
+function applyAcroField(form, name, value) {
+  if (!form || !name || value === undefined || value === null || value === '') return false;
+  try {
+    const field = form.getField(name);
+    if (typeof field.select === 'function') {
+      field.select(value);
+      return true;
+    }
+    if (typeof field.check === 'function' && typeof field.uncheck === 'function') {
+      if (value) field.check();
+      else field.uncheck();
+      return true;
+    }
+  } catch (e) {
+    // Named field missing, or value isn't one of its real options — fall back to manual drawing.
+  }
+  return false;
+}
+
 async function buildFilledPdf(schema, data, slug) {
   const { PDFDocument, StandardFonts, rgb } = PDFLib;
 
@@ -64,6 +92,12 @@ async function buildFilledPdf(schema, data, slug) {
   const pdfDoc = await PDFDocument.load(templateBytes);
   const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
   const ink = rgb(0.05, 0.09, 0.35);
+  let form = null;
+  try {
+    form = pdfDoc.getForm();
+  } catch (e) {
+    form = null; // no AcroForm in this template — acroField-backed fields just fall back
+  }
 
   const pageCache = new Map();
   const pageFor = (index) => {
@@ -80,6 +114,7 @@ async function buildFilledPdf(schema, data, slug) {
     const raw = data[field.id];
 
     if (field.type === 'checkbox') {
+      if (field.acroField && applyAcroField(form, field.acroField, !!raw)) continue;
       if (!raw) continue;
       const size = field.markSize || 9;
       page.drawText('X', { x: field.x - size * 0.35, y: pageHeight - field.y, size, font, color: ink });
@@ -88,6 +123,10 @@ async function buildFilledPdf(schema, data, slug) {
 
     if (field.type === 'choice') {
       const selected = Array.isArray(raw) ? raw : [raw].filter(Boolean);
+      if (field.acroField) {
+        const opt = (field.options || []).find((o) => selected.includes(o.value) && o.acroValue);
+        if (opt && applyAcroField(form, field.acroField, opt.acroValue)) continue;
+      }
       (field.options || []).forEach((opt) => {
         if (!selected.includes(opt.value)) return;
         const size = field.markSize || 9;
@@ -112,6 +151,7 @@ async function buildFilledPdf(schema, data, slug) {
 
     // default: 'text' (single- or multi-line)
     if (!raw) continue;
+    if (field.acroField && applyAcroField(form, field.acroField, String(raw))) continue;
     const maxWidth = field.x1 - field.x0 - 2;
     const maxLines = (field.rows || [0]).length;
     const { size, lines } = fitTextBlock(

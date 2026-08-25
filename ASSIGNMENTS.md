@@ -7,10 +7,10 @@ someone else's row.
 |---|---|---|---|---|---|
 | 1 | Old Mutual Glass Claim Form.pdf | Old Mutual | `glass-claim` | Donnell | ✅ Done |
 | 2 | Old Mutual Motor Accident Claim Form.pdf | Old Mutual | `old-mutual-motor-accident-claim` | Donnell | ✅ Done |
-| 3 | Old Mutual Motor Theft Claim Form.pdf | Old Mutual | `old-mutual-motor-theft-claim` | Donnell | Not started |
-| 4 | Old Mutual Property Loss Damage Claim Form.pdf | Old Mutual | `old-mutual-property-loss-damage-claim` | Donnell | Not started |
-| 5 | Old Mutual Public Liability Accident Report Form - Openbare.pdf | Old Mutual | `old-mutual-public-liability-accident-report` | Donnell | Not started |
-| 6 | Guardrisk-Property-claim-form-2025 new.pdf | Guardrisk | `guardrisk-property-claim` | Donnell | Not started |
+| 3 | Old Mutual Motor Theft Claim Form.pdf | Old Mutual | `old-mutual-motor-theft-claim` | Donnell | ✅ Done |
+| 4 | Old Mutual Property Loss Damage Claim Form.pdf | Old Mutual | `old-mutual-property-loss-damage-claim` | Donnell | ✅ Done |
+| 5 | Old Mutual Public Liability Accident Report Form - Openbare.pdf | Old Mutual | `old-mutual-public-liability-accident-report` | Donnell | ✅ Done |
+| 6 | Guardrisk-Property-claim-form-2025 new.pdf | Guardrisk | `guardrisk-property-claim` | Donnell | ✅ Done |
 | 7 | Bryte Motor-Claim-Form_combined_1220_FINAL.pdf | Bryte | `bryte-motor-claim` | Sam | Not started |
 | 8 | Bryte Non-motor-Claim-Form_629_FINAL_.pdf | Bryte | `bryte-non-motor-claim` | Sam | Not started |
 | 9 | HDI Claim Form.pdf | HDI | `hdi-claim` | Sam | Not started |
