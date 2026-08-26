@@ -11,7 +11,7 @@ someone else's row.
 | 4 | Old Mutual Property Loss Damage Claim Form.pdf | Old Mutual | `old-mutual-property-loss-damage-claim` | Donnell | ✅ Done |
 | 5 | Old Mutual Public Liability Accident Report Form - Openbare.pdf | Old Mutual | `old-mutual-public-liability-accident-report` | Donnell | ✅ Done |
 | 6 | Guardrisk-Property-claim-form-2025 new.pdf | Guardrisk | `guardrisk-property-claim` | Donnell | ✅ Done |
-| 7 | Bryte Motor-Claim-Form_combined_1220_FINAL.pdf | Bryte | `bryte-motor-claim` | Sam | Not started |
+| 7 | Bryte Motor-Claim-Form_combined_1220_FINAL.pdf | Bryte | `bryte-motor-claim` | Sam | ✅ Done |
 | 8 | Bryte Non-motor-Claim-Form_629_FINAL_.pdf | Bryte | `bryte-non-motor-claim` | Sam | Not started |
 | 9 | HDI Claim Form.pdf | HDI | `hdi-claim` | Sam | Not started |
 | 10 | Sintelum Property Claim Form - Updated 26 July 2022.pdf | Sintelum | `sintelum-property-claim` | Sam | Not started |

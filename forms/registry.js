@@ -18,7 +18,7 @@ window.FORM_REGISTRY = [
   { slug: 'guardrisk-property-claim', insurer: 'Guardrisk', title: 'Property Damage Claim Form' },
 
   // ---- Sam ----
-  // { slug: 'bryte-motor-claim', insurer: 'Bryte', title: 'Motor Claim Form' },
+  { slug: 'bryte-motor-claim', insurer: 'Bryte', title: 'Motor Claim Form', description: 'Motor Accident / Motor Theft / Motor Personal Accident · September 2022' },
   // { slug: 'bryte-non-motor-claim', insurer: 'Bryte', title: 'Non-Motor Claim Form' },
   // { slug: 'hdi-claim', insurer: 'HDI', title: 'Claim Form' },
   // { slug: 'sintelum-property-claim', insurer: 'Sintelum', title: 'Property Claim Form' },
