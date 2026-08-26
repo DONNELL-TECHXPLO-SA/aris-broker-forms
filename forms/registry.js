@@ -19,11 +19,11 @@ window.FORM_REGISTRY = [
 
   // ---- Sam ----
   { slug: 'bryte-motor-claim', insurer: 'Bryte', title: 'Motor Claim Form', description: 'Motor Accident / Motor Theft / Motor Personal Accident · September 2022' },
-  // { slug: 'bryte-non-motor-claim', insurer: 'Bryte', title: 'Non-Motor Claim Form' },
+  { slug: 'bryte-non-motor-claim', insurer: 'Bryte', title: 'Non-Motor Claim Form', description: 'Non-motor Claims Under R20,000 · March 2021' },
   // { slug: 'hdi-claim', insurer: 'HDI', title: 'Claim Form' },
-  // { slug: 'sintelum-property-claim', insurer: 'Sintelum', title: 'Property Claim Form' },
-  // { slug: 'santam-motor-accident-claim', insurer: 'Santam', title: 'Motor Accident Claim Form' },
-  // { slug: 'santam-drone-claims-notification', insurer: 'Santam', title: 'Drone Claims Notification Sheet' },
+  { slug: 'sintelum-property-claim', insurer: 'Sintelum', title: 'Property Loss / Damage Claim Form' },
+  { slug: 'santam-motor-accident-claim', insurer: 'Santam', title: 'Motor Vehicle Own Damage Claim Form', afTitle: 'Motorvoertuig Eie Skade Eisvorms' },
+  { slug: 'santam-drone-claims-notification', insurer: 'Santam', title: 'Drone Claims Notification Sheet' },
 
   // ---- Eugene ----
   // { slug: 'aig-corporate-travel-claim', insurer: 'AIG', title: 'Corporate Travel Claim Form' },

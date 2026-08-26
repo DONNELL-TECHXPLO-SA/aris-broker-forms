@@ -12,11 +12,11 @@ someone else's row.
 | 5 | Old Mutual Public Liability Accident Report Form - Openbare.pdf | Old Mutual | `old-mutual-public-liability-accident-report` | Donnell | ✅ Done |
 | 6 | Guardrisk-Property-claim-form-2025 new.pdf | Guardrisk | `guardrisk-property-claim` | Donnell | ✅ Done |
 | 7 | Bryte Motor-Claim-Form_combined_1220_FINAL.pdf | Bryte | `bryte-motor-claim` | Sam | ✅ Done |
-| 8 | Bryte Non-motor-Claim-Form_629_FINAL_.pdf | Bryte | `bryte-non-motor-claim` | Sam | Not started |
+| 8 | Bryte Non-motor-Claim-Form_629_FINAL_.pdf | Bryte | `bryte-non-motor-claim` | Sam | ✅ Done |
 | 9 | HDI Claim Form.pdf | HDI | `hdi-claim` | Sam | Not started |
-| 10 | Sintelum Property Claim Form - Updated 26 July 2022.pdf | Sintelum | `sintelum-property-claim` | Sam | Not started |
-| 11 | Santam- Motor- Accident Claim form.pdf | Santam | `santam-motor-accident-claim` | Sam | Not started |
-| 12 | Santam Drone Claims Notification Sheet.pdf | Santam | `santam-drone-claims-notification` | Sam | Not started |
+| 10 | Sintelum Property Claim Form - Updated 26 July 2022.pdf | Sintelum | `sintelum-property-claim` | Sam | ✅ Done |
+| 11 | Santam- Motor- Accident Claim form.pdf | Santam | `santam-motor-accident-claim` | Sam | ✅ Done |
+| 12 | Santam Drone Claims Notification Sheet.pdf | Santam | `santam-drone-claims-notification` | Sam | ✅ Done |
 | 13 | AIG Corporate Travel Claim Form.pdf | AIG | `aig-corporate-travel-claim` | Eugene | Not started |
 | 14 | Charter Risk Motor Glass Claim Form.pdf | Charter Risk | `charter-risk-motor-glass-claim` | Eugene | Not started |
 | 15 | Charter Risk Motor Vehicle Claim Form.pdf | Charter Risk | `charter-risk-motor-vehicle-claim` | Eugene | Not started |
