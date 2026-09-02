@@ -20,6 +20,10 @@ function wrapToWidth(font, size, text, maxWidth) {
   return lines;
 }
 
+function linesFitWidth(font, lines, size, maxWidth) {
+  return lines.every((line) => font.widthOfTextAtSize(line, size) <= maxWidth);
+}
+
 // Fits `text` into `maxLines` lines within `maxWidth`, shrinking font size as needed.
 // Never drops content: if it still doesn't fit at the floor size, the final line
 // absorbs the remainder rather than truncating it.
@@ -28,7 +32,12 @@ function fitTextBlock(font, text, maxWidth, maxLines, startSize, floorSize) {
   if (!text) return { size: startSize, lines: [] };
   for (let size = startSize; size >= floorSize; size -= 0.25) {
     const lines = wrapToWidth(font, size, text, maxWidth);
-    if (lines.length <= maxLines) return { size, lines };
+    // wrapToWidth always puts at least one (possibly overlong) word on a line even
+    // if it doesn't fit, so a single unbroken token (a VIN, a plate with no spaces)
+    // can satisfy the line-count check at the starting size without ever being
+    // measured against maxWidth. Require the rendered width to actually fit too,
+    // so those tokens keep shrinking toward floorSize like any other text does.
+    if (lines.length <= maxLines && linesFitWidth(font, lines, size, maxWidth)) return { size, lines };
   }
   const lines = wrapToWidth(font, floorSize, text, maxWidth);
   if (lines.length > maxLines) {
@@ -50,7 +59,9 @@ function dataUrlToBytes(dataUrl) {
 
 const DEFAULT_START_SIZE = 8.5;
 const DEFAULT_FLOOR_SIZE = 5.5;
-const LINE_GAP = 3.5; // space above each row's bottom border, matches printed labels
+const LINE_GAP = 5.5; // space above each row's bottom border, matches printed labels' baseline
+// (measured directly off the printed baselines in all three templates: consistently ~5.2-5.6pt
+// above the row's bottom border, not the ~3.5pt this used to assume)
 
 // Some source PDFs are themselves interactive AcroForms (real radio/checkbox/dropdown
 // widgets), not just printed lines. Those widgets repaint their own "off"/default
@@ -113,11 +124,17 @@ async function buildFilledPdf(schema, data, slug) {
     const pageHeight = page.getHeight();
     const raw = data[field.id];
 
+    // drawText's y is the glyph's BASELINE, but field.x/field.y (and opt.x/opt.y) mark the
+    // printed box's CENTER — an "X" has no descender, so its baseline sits ~0.36*size below
+    // that center. Nudging both axes by that same fraction keeps the mark centered in the
+    // box (and off its borders) regardless of box size, instead of just approximating the
+    // horizontal center and drawing the baseline AT the vertical center (which pushes the
+    // whole glyph, and its visual center, above the box).
     if (field.type === 'checkbox') {
       if (field.acroField && applyAcroField(form, field.acroField, !!raw)) continue;
       if (!raw) continue;
       const size = field.markSize || 9;
-      page.drawText('X', { x: field.x - size * 0.35, y: pageHeight - field.y, size, font, color: ink });
+      page.drawText('X', { x: field.x - size * 0.35, y: pageHeight - field.y - size * 0.36, size, font, color: ink });
       continue;
     }
 
@@ -130,7 +147,7 @@ async function buildFilledPdf(schema, data, slug) {
       (field.options || []).forEach((opt) => {
         if (!selected.includes(opt.value)) return;
         const size = field.markSize || 9;
-        page.drawText('X', { x: opt.x - size * 0.35, y: pageHeight - opt.y, size, font, color: ink });
+        page.drawText('X', { x: opt.x - size * 0.35, y: pageHeight - opt.y - size * 0.36, size, font, color: ink });
       });
       continue;
     }
@@ -158,11 +175,22 @@ async function buildFilledPdf(schema, data, slug) {
       font, String(raw), maxWidth, maxLines,
       field.startSize || DEFAULT_START_SIZE, field.floorSize || DEFAULT_FLOOR_SIZE
     );
+    // LINE_GAP assumes rows[] marks a table cell's bottom BORDER (text floats a few pt above
+    // it, matching where labels sit in a bordered cell). Some forms instead measure rows[] off
+    // a literal drawn underline meant to be written ON (baseline sitting right at the rule,
+    // like handwriting) — those need a much smaller gap. Override per-field or for the whole
+    // schema with `lineGap` when rows[] came from an underline, not a cell border.
+    const lineGap = field.lineGap != null ? field.lineGap : (schema.defaultLineGap != null ? schema.defaultLineGap : LINE_GAP);
     lines.forEach((line, i) => {
       const rowBottomTopDown = field.rows[Math.min(i, field.rows.length - 1)];
-      const baselineTopDown = rowBottomTopDown - LINE_GAP;
+      const baselineTopDown = rowBottomTopDown - lineGap;
       const y = pageHeight - baselineTopDown;
-      page.drawText(line, { x: field.x0, y, size, font, color: ink });
+      let x = field.x0;
+      if (field.align === 'center') {
+        const lineWidth = font.widthOfTextAtSize(line, size);
+        x = field.x0 + Math.max(0, (field.x1 - field.x0 - lineWidth) / 2);
+      }
+      page.drawText(line, { x, y, size, font, color: ink });
     });
   }
 

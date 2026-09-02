@@ -17,12 +17,12 @@ someone else's row.
 | 10 | Sintelum Property Claim Form - Updated 26 July 2022.pdf | Sintelum | `sintelum-property-claim` | Sam | ✅ Done |
 | 11 | Santam- Motor- Accident Claim form.pdf | Santam | `santam-motor-accident-claim` | Sam | ✅ Done |
 | 12 | Santam Drone Claims Notification Sheet.pdf | Santam | `santam-drone-claims-notification` | Sam | ✅ Done |
-| 13 | AIG Corporate Travel Claim Form.pdf | AIG | `aig-corporate-travel-claim` | Eugene | Not started |
-| 14 | Charter Risk Motor Glass Claim Form.pdf | Charter Risk | `charter-risk-motor-glass-claim` | Eugene | Not started |
-| 15 | Charter Risk Motor Vehicle Claim Form.pdf | Charter Risk | `charter-risk-motor-vehicle-claim` | Eugene | Not started |
-| 16 | Charter Risk Property Loss - Damage Claim Form.**docx** | Charter Risk | `charter-risk-property-loss-damage-claim` | Eugene | Not started — convert to PDF first, see `prompt.md` step 0 |
-| 17 | Saws capital alliance Funeral Claim Form - Compulsory Benefit.**doc** | Saws Capital Alliance | `saws-capital-alliance-funeral-claim` | Eugene | Not started — convert to PDF first, see `prompt.md` step 0 |
-| 18 | Horizon Claim Form.pdf | Horizon | `horizon-claim` | Eugene | Not started |
+| 13 | AIG Corporate Travel Claim Form.pdf | AIG | `aig-corporate-travel-claim` | Eugene | ✅ Done |
+| 14 | Charter Risk Motor Glass Claim Form.pdf | Charter Risk | `charter-risk-motor-glass-claim` | Eugene | ✅ Done |
+| 15 | Charter Risk Motor Vehicle Claim Form.pdf | Charter Risk | `charter-risk-motor-vehicle-claim` | Eugene | ✅ Done |
+| 16 | Charter Risk Property Loss - Damage Claim Form.**docx** | Charter Risk | `charter-risk-property-loss-damage-claim` | Eugene | ✅ Done |
+| 17 | Saws capital alliance Funeral Claim Form - Compulsory Benefit.**doc** | Saws Capital Alliance | `saws-capital-alliance-funeral-claim` | Eugene | ✅ Done |
+| 18 | Horizon Claim Form.pdf | Horizon | `horizon-claim` | Eugene | ✅ Done |
 
 Status values: `Not started` → `In progress` → `Ready for review` → `✅ Done`.
 

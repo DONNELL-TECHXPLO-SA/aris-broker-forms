@@ -133,6 +133,24 @@ button{font-family:inherit; cursor:pointer;}
 }
 .btn-primary:hover{background:#008a4d;}
 .btn-primary:disabled{background:#9ccdb2; cursor:default;}
+.conditional-hidden{display:none;}
+.repeat-group{margin:14px 0;}
+.repeat-row{
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:12px 14px 4px;
+  margin-bottom:12px;
+  background:#fafafa;
+}
+.repeat-row-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:4px;
+}
+.repeat-row-title{font-size:13px; font-weight:700; color:var(--green);}
+.btn-remove{background:#fff; color:#c0392b; border-color:#e6b3ac;}
+.btn-remove:hover{background:#fdecea;}
 #status{font-size:13px; color:#666;}
 #status.error{color:#c0392b; font-weight:600;}
 footer{text-align:center; font-size:12px; color:#999; padding:20px 0;}

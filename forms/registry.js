@@ -26,10 +26,10 @@ window.FORM_REGISTRY = [
   { slug: 'santam-drone-claims-notification', insurer: 'Santam', title: 'Drone Claims Notification Sheet' },
 
   // ---- Eugene ----
-  // { slug: 'aig-corporate-travel-claim', insurer: 'AIG', title: 'Corporate Travel Claim Form' },
-  // { slug: 'charter-risk-motor-glass-claim', insurer: 'Charter Risk', title: 'Motor Glass Claim Form' },
-  // { slug: 'charter-risk-motor-vehicle-claim', insurer: 'Charter Risk', title: 'Motor Vehicle Claim Form' },
-  // { slug: 'charter-risk-property-loss-damage-claim', insurer: 'Charter Risk', title: 'Property Loss / Damage Claim Form' },
-  // { slug: 'saws-capital-alliance-funeral-claim', insurer: 'Saws Capital Alliance', title: 'Funeral Claim Form (Compulsory Benefit)' },
-  // { slug: 'horizon-claim', insurer: 'Horizon', title: 'Claim Form' },
+  { slug: 'aig-corporate-travel-claim', insurer: 'AIG', title: 'Corporate Travel Claim Form', description: 'Travel Claim Form' },
+  { slug: 'charter-risk-motor-glass-claim', insurer: 'Charter Risk', title: 'Glass Claim Form' },
+  { slug: 'charter-risk-motor-vehicle-claim', insurer: 'Charter Risk', title: 'Motor Vehicle Claim Form', description: '(Delete Sections not Applicable)' },
+  { slug: 'charter-risk-property-loss-damage-claim', insurer: 'Charter Risk', title: 'Property Loss / Damage Claim Form' },
+  { slug: 'saws-capital-alliance-funeral-claim', insurer: 'Saws Capital Alliance', title: 'Funeral Claim Form (Compulsory Benefit)' },
+  { slug: 'horizon-claim', insurer: 'Horizon Underwriting Managers', title: 'Transit Claim Form' },
 ];
